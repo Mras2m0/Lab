@@ -28,9 +28,7 @@ bool hasFive(int number)
 {
     while (number > 0)
     {
-        int digit = number % 10;
-
-        if (digit == 5)
+        if (number % 10 == 5)
         {
             return true;
         }
@@ -43,9 +41,9 @@ bool hasFive(int number)
 
 int main()
 {
-    int n;
+    int n = 0;
 
-    std::cout << "Enter number of elements: ";
+    std::cout << "n = ";
     std::cin >> n;
 
     if (n < 0 || n > 10000)
@@ -53,53 +51,46 @@ int main()
         return 1;
     }
 
-    std::vector<int> numbers(2 * n);
+    std::vector<int> numbers;
 
-    std::cout << "Enter numbers:\n";
-
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; ++i)
     {
-        std::cin >> numbers[i];
+        int value = 0;
+
+        std::cout << "Number " << i + 1 << ": ";
+        std::cin >> value;
+
+        numbers.push_back(value);
     }
 
-    int size = 0;
-
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < numbers.size();)
     {
-        if (!hasRepeatedDigits(numbers[i]))
+        if (hasRepeatedDigits(numbers[i]))
         {
-            numbers[size] = numbers[i];
-            size++;
+            numbers.erase(numbers.begin() + i);
+        }
+        else
+        {
+            ++i;
         }
     }
 
-    int newSize = size;
-
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < numbers.size();)
     {
         if (hasFive(numbers[i]))
         {
-            newSize++;
+            numbers.insert(numbers.begin() + i + 1, numbers[i]);
+            i += 2;
         }
-    }
-
-    int j = newSize - 1;
-
-    for (int i = size - 1; i >= 0; i--)
-    {
-        numbers[j] = numbers[i];
-        j--;
-
-        if (hasFive(numbers[i]))
+        else
         {
-            numbers[j] = numbers[i];
-            j--;
+            ++i;
         }
     }
 
-    std::cout << "Result: ";
+    std::cout << "\nResult: ";
 
-    for (int i = 0; i < newSize; i++)
+    for (int i = 0; i < numbers.size(); ++i)
     {
         std::cout << numbers[i] << " ";
     }
